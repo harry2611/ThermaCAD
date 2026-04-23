@@ -1,0 +1,48 @@
+{
+  "name": "chip_demo",
+  "grid": {
+    "rows": 36,
+    "cols": 36,
+    "base_temperature": 26.0,
+    "ambient_temperature": 22.0,
+    "time_step": 0.08,
+    "steps": 90,
+    "snapshot_interval": 10,
+    "diffusion_alpha": 0.22,
+    "default_conductivity": 1.0,
+    "default_heat_capacity": 1.0
+  },
+  "chip_hotspots": [
+    { "name": "cpu_core_0", "row": 12, "col": 12, "radius": 3, "power": 12.0 },
+    { "name": "gpu_cluster", "row": 21, "col": 19, "radius": 4, "power": 15.5 },
+    { "name": "memory_ctrl", "row": 14, "col": 26, "radius": 2, "power": 8.0 }
+  ],
+  "cooling": {
+    "boundary_coefficient": 0.09,
+    "fans": [
+      { "name": "top_fan", "row": 4, "col": 18, "radius": 8, "strength": 0.12, "angle_deg": 90.0, "movable": false }
+    ],
+    "velocity_zones": [
+      { "name": "center_crossflow", "row0": 8, "row1": 28, "col0": 8, "col1": 28, "cooling_factor": 0.03, "velocity_x": 0.2, "velocity_y": -0.05 }
+    ]
+  },
+  "fem": {
+    "enabled": true,
+    "mesh_type": "square",
+    "iterations": 150,
+    "relaxation": 0.95
+  },
+  "optimization": {
+    "enabled": false,
+    "optimize_fans": false,
+    "optimize_components": false,
+    "row_stride": 6,
+    "col_stride": 6,
+    "evaluation_steps": 40,
+    "max_candidates": 24
+  },
+  "threading": {
+    "threads": 4
+  }
+}
+

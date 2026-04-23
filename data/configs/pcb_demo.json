@@ -1,0 +1,50 @@
+{
+  "name": "pcb_demo",
+  "grid": {
+    "rows": 44,
+    "cols": 44,
+    "base_temperature": 25.0,
+    "ambient_temperature": 21.0,
+    "time_step": 0.07,
+    "steps": 110,
+    "snapshot_interval": 10,
+    "diffusion_alpha": 0.2,
+    "default_conductivity": 0.9,
+    "default_heat_capacity": 1.2
+  },
+  "pcb": {
+    "components_csv": "../components/demo_components.csv",
+    "copper_zones": [
+      { "name": "power_plane", "row0": 6, "row1": 18, "col0": 6, "col1": 24, "conductivity_multiplier": 2.8 },
+      { "name": "memory_plane", "row0": 22, "row1": 38, "col0": 10, "col1": 30, "conductivity_multiplier": 2.1 }
+    ]
+  },
+  "cooling": {
+    "boundary_coefficient": 0.08,
+    "fans": [
+      { "name": "left_intake", "row": 20, "col": 4, "radius": 9, "strength": 0.14, "angle_deg": 0.0, "movable": false }
+    ],
+    "velocity_zones": [
+      { "name": "left_to_right_flow", "row0": 8, "row1": 34, "col0": 4, "col1": 40, "cooling_factor": 0.025, "velocity_x": 0.35, "velocity_y": 0.0 }
+    ]
+  },
+  "fem": {
+    "enabled": true,
+    "mesh_type": "triangular",
+    "iterations": 180,
+    "relaxation": 0.92
+  },
+  "optimization": {
+    "enabled": false,
+    "optimize_fans": false,
+    "optimize_components": false,
+    "row_stride": 8,
+    "col_stride": 8,
+    "evaluation_steps": 50,
+    "max_candidates": 20
+  },
+  "threading": {
+    "threads": 4
+  }
+}
+

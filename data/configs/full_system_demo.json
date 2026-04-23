@@ -1,0 +1,57 @@
+{
+  "name": "full_system_demo",
+  "grid": {
+    "rows": 48,
+    "cols": 48,
+    "base_temperature": 26.0,
+    "ambient_temperature": 21.0,
+    "time_step": 0.07,
+    "steps": 120,
+    "snapshot_interval": 10,
+    "diffusion_alpha": 0.23,
+    "default_conductivity": 1.0,
+    "default_heat_capacity": 1.1
+  },
+  "chip_hotspots": [
+    { "name": "cpu_complex", "row": 16, "col": 16, "radius": 3, "power": 14.0 },
+    { "name": "gpu_complex", "row": 19, "col": 25, "radius": 4, "power": 17.5 },
+    { "name": "io_hub", "row": 29, "col": 18, "radius": 2, "power": 7.5 }
+  ],
+  "pcb": {
+    "components_csv": "../components/demo_components.csv",
+    "copper_zones": [
+      { "name": "core_plane", "row0": 8, "row1": 22, "col0": 8, "col1": 28, "conductivity_multiplier": 2.6 },
+      { "name": "edge_plane", "row0": 24, "row1": 40, "col0": 6, "col1": 20, "conductivity_multiplier": 2.0 },
+      { "name": "io_plane", "row0": 20, "row1": 36, "col0": 26, "col1": 42, "conductivity_multiplier": 1.8 }
+    ]
+  },
+  "cooling": {
+    "boundary_coefficient": 0.1,
+    "fans": [
+      { "name": "front_intake", "row": 10, "col": 5, "radius": 10, "strength": 0.16, "angle_deg": 10.0, "movable": true },
+      { "name": "rear_exhaust", "row": 36, "col": 43, "radius": 8, "strength": 0.18, "angle_deg": 190.0, "movable": false }
+    ],
+    "velocity_zones": [
+      { "name": "main_channel", "row0": 8, "row1": 38, "col0": 6, "col1": 42, "cooling_factor": 0.03, "velocity_x": 0.4, "velocity_y": 0.02 },
+      { "name": "bottom_exhaust_band", "row0": 34, "row1": 44, "col0": 10, "col1": 44, "cooling_factor": 0.04, "velocity_x": 0.2, "velocity_y": -0.15 }
+    ]
+  },
+  "fem": {
+    "enabled": true,
+    "mesh_type": "triangular",
+    "iterations": 220,
+    "relaxation": 0.9
+  },
+  "optimization": {
+    "enabled": true,
+    "optimize_fans": true,
+    "optimize_components": true,
+    "row_stride": 8,
+    "col_stride": 8,
+    "evaluation_steps": 60,
+    "max_candidates": 24
+  },
+  "threading": {
+    "threads": 4
+  }
+}

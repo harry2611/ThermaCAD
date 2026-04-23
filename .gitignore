@@ -1,0 +1,8 @@
+build/
+__pycache__/
+.pytest_cache/
+.streamlit/
+*.pyc
+*.pyo
+*.swp
+.DS_Store
